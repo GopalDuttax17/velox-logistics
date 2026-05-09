@@ -19,34 +19,34 @@ export default function Home() {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="animate-fade-in-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-full text-blue-400 text-sm font-medium mb-6">
                 <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
                 Trusted by 500+ Companies Worldwide
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                Logistics that <span className="text-blue-400">moves</span> at the speed of business
+                Logistics that <span className="text-blue-400 animate-pulse">moves</span> at the speed of business
               </h1>
               <p className="text-lg text-slate-400 mb-8 max-w-lg">
                 End-to-end freight solutions engineered for speed, reliability, and visibility. 
                 From pickup to door — we deliver.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/contact" className="px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-xl transition-all text-center">
+                <Link href="/contact" className="px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 text-center btn-animate">
                   Get a Free Quote
                 </Link>
-                <Link href="#services" className="px-8 py-4 border border-slate-600 hover:border-white text-white font-semibold rounded-xl transition-all text-center">
+                <Link href="#services" className="px-8 py-4 border border-slate-600 hover:border-white text-white font-semibold rounded-xl transition-all duration-300 hover:bg-white/5 text-center">
                   Explore Services
                 </Link>
               </div>
             </div>
             
             {/* Hero Visual */}
-            <div className="relative hidden lg:block">
-              <div className="relative w-full aspect-square max-w-lg mx-auto">
+            <div className="relative hidden lg:block animate-fade-in delay-300">
+              <div className="relative w-full aspect-square max-w-lg mx-auto animate-float">
                 {/* Globe/Network Visual */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
-                <svg className="relative w-full h-full" viewBox="0 0 400 400" fill="none">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl animate-pulse-glow"></div>
+                <svg className="relative w-full h-full animate-spin-slow" viewBox="0 0 400 400" fill="none">
                   {/* World map simplified */}
                   <circle cx="200" cy="200" r="120" stroke="#334155" strokeWidth="1" fill="none" />
                   <circle cx="200" cy="200" r="80" stroke="#334155" strokeWidth="1" fill="none" />
@@ -60,11 +60,11 @@ export default function Home() {
                   <path d="M180 250 Q 200 280, 280 280" stroke="#93C5FD" strokeWidth="2" fill="none" opacity="0.7" />
                   
                   {/* Connection points */}
-                  <circle cx="140" cy="150" r="8" fill="#3B82F6" />
-                  <circle cx="280" cy="130" r="8" fill="#3B82F6" />
-                  <circle cx="260" cy="280" r="8" fill="#60A5FA" />
-                  <circle cx="120" cy="220" r="8" fill="#60A5FA" />
-                  <circle cx="300" cy="200" r="8" fill="#93C5FD" />
+                  <circle cx="140" cy="150" r="8" fill="#3B82F6" className="animate-pulse" />
+                  <circle cx="280" cy="130" r="8" fill="#3B82F6" className="animate-pulse delay-200" />
+                  <circle cx="260" cy="280" r="8" fill="#60A5FA" className="animate-pulse delay-400" />
+                  <circle cx="120" cy="220" r="8" fill="#60A5FA" className="animate-pulse delay-300" />
+                  <circle cx="300" cy="200" r="8" fill="#93C5FD" className="animate-pulse delay-500" />
                   
                   {/* Lightning bolt */}
                   <path d="M195 170 L 215 170 L 200 200 L 220 200 L 190 240 L 200 210 L 180 210 Z" fill="#FBBF24" />
@@ -92,8 +92,8 @@ export default function Home() {
               { number: "99.2%", label: "On-Time Delivery" },
               { number: "24/7", label: "Customer Support" },
             ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl sm:text-4xl font-bold text-white mb-2">{stat.number}</div>
+              <div key={i} className="text-center group hover:scale-110 transition-transform duration-300">
+                <div className="text-3xl sm:text-4xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{stat.number}</div>
                 <div className="text-slate-400">{stat.label}</div>
               </div>
             ))}
@@ -171,12 +171,12 @@ export default function Home() {
                 desc: "Same-day and next-day delivery options. For urgent shipments within metropolitan areas."
               },
             ].map((service, i) => (
-              <div key={i} className="group p-8 bg-navy-800 rounded-2xl border border-navy-700 hover:border-blue-500 transition-all">
-                <div className="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-6 group-hover:bg-blue-500 group-hover:text-white transition-all">
+              <div key={i} className="group p-8 bg-navy-800 rounded-2xl border border-navy-700 hover:border-blue-500 transition-all duration-300 service-card">
+                <div className="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-6 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 group-hover:scale-110">
                   {service.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{service.title}</h3>
-                <p className="text-slate-400">{service.desc}</p>
+                <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-blue-400 transition-colors">{service.title}</h3>
+                <p className="text-slate-400 group-hover:text-slate-300 transition-colors">{service.desc}</p>
               </div>
             ))}
           </div>
@@ -204,14 +204,14 @@ export default function Home() {
                   { title: "Competitive Rates", desc: "Best-in-class pricing with no hidden fees" },
                   { title: "Global Network", desc: "Partners in 150+ countries worldwide" },
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div key={i} className="flex gap-4 group hover:translate-x-2 transition-transform duration-300">
+                    <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-blue-400 group-hover:scale-110 transition-all duration-300">
                       <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
                     <div>
-                      <div className="text-white font-semibold">{item.title}</div>
+                      <div className="text-white font-semibold group-hover:text-blue-400 transition-colors">{item.title}</div>
                       <div className="text-slate-400 text-sm">{item.desc}</div>
                     </div>
                   </div>
@@ -220,17 +220,17 @@ export default function Home() {
             </div>
             
             <div className="relative">
-              <div className="bg-navy-700 rounded-2xl p-8">
+              <div className="bg-navy-700 rounded-2xl p-8 hover:scale-105 transition-transform duration-300">
                 <div className="grid grid-cols-2 gap-4">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="bg-navy-800 rounded-xl p-6 text-center">
-                      <div className="w-12 h-12 mx-auto bg-blue-500/20 rounded-full flex items-center justify-center mb-4">
-                        <svg className="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                      </div>
-                      <div className="text-white font-semibold">Secure</div>
-                      <div className="text-slate-500 text-sm">Insured</div>
+                  {[
+                    { icon: "🔒", title: "Secure" },
+                    { icon: "📦", title: "Insured" },
+                    { icon: "⚡", title: "Fast" },
+                    { icon: "🌍", title: "Global" },
+                  ].map((item, i) => (
+                    <div key={i} className="bg-navy-800 rounded-xl p-6 text-center group hover:bg-navy-600 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                      <div className="text-3xl mb-2 group-hover:scale-110 transition-transform duration-300">{item.icon}</div>
+                      <div className="text-white font-semibold">{item.title}</div>
                     </div>
                   ))}
                 </div>
@@ -249,7 +249,7 @@ export default function Home() {
           <p className="text-slate-400 text-lg mb-8">
             Get a competitive quote within 24 hours. No commitment required.
           </p>
-          <Link href="/contact" className="inline-block px-10 py-5 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-xl transition-all">
+          <Link href="/contact" className="inline-block px-10 py-5 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30">
             Get Your Free Quote
           </Link>
         </div>
